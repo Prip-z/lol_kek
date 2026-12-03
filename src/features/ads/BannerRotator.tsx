@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { assetUrl } from '@/shared/lib/assets';
 import { cryptoRandomInt } from '@/shared/lib/random';
+import { useApp } from '@/shared/model/appContext';
 
 const bannerModules = import.meta.glob<string>(
   [
@@ -16,6 +17,7 @@ const BANNER_IMAGES = [
 ];
 
 export function BannerRotator() {
+  const { user, t } = useApp();
   const [currentIndex, setCurrentIndex] = useState(() =>
     cryptoRandomInt(BANNER_IMAGES.length)
   );
@@ -36,12 +38,19 @@ export function BannerRotator() {
   }, []);
 
   return (
-    <div className="mt-auto w-full h-52 max-h-52 overflow-hidden shrink-0 border-t border-black bg-black">
-      <img
-        src={BANNER_IMAGES[currentIndex]}
-        alt="Мем в сайдбаре"
-        className="w-full h-full object-cover block"
-      />
+    <div className="mt-auto w-full shrink-0 border-t border-black bg-black flex flex-col">
+      {user?.isPremium && (
+        <div className="bg-black text-white text-[11px] px-2 py-1 text-center border-b border-zinc-800 font-mono">
+          {t('adSubtext')}
+        </div>
+      )}
+      <div className="w-full h-52 max-h-52 overflow-hidden">
+        <img
+          src={BANNER_IMAGES[currentIndex]}
+          alt="Мем в сайдбаре"
+          className="w-full h-full object-cover block"
+        />
+      </div>
     </div>
   );
 }

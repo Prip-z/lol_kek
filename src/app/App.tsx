@@ -4,16 +4,23 @@ import { Home } from '../pages/home/Home';
 import { LabaOne } from '../pages/lab1/LabaOne';
 import { IntroVideo } from '../features/intro/IntroVideo';
 import { AdModal } from '../features/ads/AdModal';
-import { BannerRotator } from '@/features/ads/BannerRotator';
 import { WordleGate } from '@/features/wordle/wordleGate';
+import { AiGate } from '@/features/ai-gate/AiGate';
+import { LabaTwo } from '@/pages/lab2/lab2';
+import { useApp } from '@/shared/model/appContext';
 
 export function App() {
+  const { user } = useApp();
+  const isPremium = Boolean(user?.isPremium);
+
   const [activePage, setActivePage] = useState<'home' | 'laba1' | 'laba2' | 'laba3'>('home');
   const [showIntro, setShowIntro] = useState(true);
   const [showAd, setShowAd] = useState(false);
 
+  const introActive = showIntro && !isPremium;
+
   useEffect(() => {
-    if (showIntro || showAd) return;
+    if (isPremium || introActive || showAd) return;
 
     const delay = 15_000 + Math.random() * 45_000;
     const timer = window.setTimeout(() => {
@@ -21,7 +28,7 @@ export function App() {
     }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [showIntro, showAd]);
+  }, [isPremium, introActive, showAd]);
 
   const renderPage = () => {
     switch (activePage) {
@@ -34,6 +41,11 @@ export function App() {
           </WordleGate>
         );
       case 'laba2':
+        return (
+          <AiGate>
+            <LabaTwo />
+          </AiGate>
+        );
       case 'laba3':
       default:
         return null;
@@ -42,9 +54,8 @@ export function App() {
 
   return (
     <>
-      {showIntro && <IntroVideo onEnd={() => setShowIntro(false)} />}
-      {showAd && <AdModal open={showAd} onClose={() => setShowAd(false)} />}
-      {!showIntro}
+      {introActive && <IntroVideo onEnd={() => setShowIntro(false)} />}
+      {!isPremium && showAd && <AdModal open={showAd} onClose={() => setShowAd(false)} />}
 
       <div className="flex flex-1 flex-row">
         <Sidebar onChangePage={setActivePage} currentPage={activePage} />

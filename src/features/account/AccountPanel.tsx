@@ -34,7 +34,7 @@ export function AccountPanel() {
     setPayError(null);
     const formatted = String(cardSlider).padStart(16, '0');
     if (!formatted.startsWith('2200') && !formatted.startsWith('4276')) {
-      setPayError('Принимаются только карты МИР (начинаются на 2200) или Сбер (4276). Крути ползунок точнее!');
+      setPayError('Принимаются только карты МИР или Сбер');
       return;
     }
     if (!/^\d{3}$/.test(cvvInput)) {
@@ -119,7 +119,7 @@ export function AccountPanel() {
 
       <RoflDialog open={payOpen} onRealClose={() => setPayOpen(false)} className="p-6 border-2 border-white bg-zinc-950">
         <div className="flex flex-col gap-4 pt-6">
-          <h3 className="text-lg font-bold">Оформление подписки «ТОГУ+» (0 ₽ / навсегда)</h3>
+          <h3 className="text-lg font-bold">Оформление подписки «ТОГУ+» (1488 ₽ / навсегда)</h3>
           <p className="text-xs text-zinc-400">
             В целях защиты от кейлоггеров выберите номер вашей банковской карты ползунком:
           </p>

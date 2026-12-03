@@ -128,7 +128,7 @@ export function AiGate({ children }: { children: ReactNode }) {
       <div className="w-full max-w-2xl border-2 border-white bg-zinc-950 p-5 flex flex-col gap-4">
         <div className="border-b border-zinc-700 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold">КПП: Методист Геннадий Петрович</h2>
+            <h2 className="text-lg font-bold">КПП: Геннадий Петрович</h2>
             <p className="text-xs text-zinc-400">
               Убеди Генадия Петровича пропустить дальше 
             </p>
@@ -165,7 +165,7 @@ export function AiGate({ children }: { children: ReactNode }) {
           ))}
           {loading && (
             <div className="self-start text-xs font-mono text-zinc-400">
-              Геннадий Петрович поправляет очки и печатает...
+              Геннадий Петрович поясняет...
             </div>
           )}
         </div>

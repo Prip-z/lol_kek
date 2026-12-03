@@ -26,7 +26,7 @@ export function AiGate({ children }: { children: ReactNode }) {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'model',
-      text: 'Лабораторная закрыта. Докажи сначала, что ты знаешь, зачем вообще нужны битовые шкалы.',
+      text: 'Лабораторная закрыта. Докажи сначала, что ты знаешь, зачем нужны битовые шкалы.',
     },
   ]);
   const [input, setInput] = useState('');

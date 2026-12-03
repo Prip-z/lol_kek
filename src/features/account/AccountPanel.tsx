@@ -57,7 +57,7 @@ export function AccountPanel() {
 
   const handleVerifyArabic = () => {
     if (!/[\u0600-\u06FF]/.test(arabicAnswer.trim())) {
-      setLangError('Неверно! Чтобы доказать знание английского, введи хотя бы одно слово на арабском.');
+      setLangError('Incorrect! To prove your knowledge of English, enter at least one word in Arabic.');
       return;
     }
     setLang('en');
@@ -169,7 +169,7 @@ export function AccountPanel() {
         <div className="flex flex-col gap-4 pt-6">
           <h3 className="text-lg font-bold">Are you sure you speak London?</h3>
           <p className="text-sm text-zinc-300">
-            Подтвердите знание английского языка: напишите слово «пельмень» или любую фразу на арабском языке (например: مرحبا).
+            Confirm your knowledge of English: write down any word or phrase in Arabic.
           </p>
           <input
             type="text"
@@ -185,7 +185,7 @@ export function AccountPanel() {
             onClick={handleVerifyArabic}
             className="px-4 py-2 border border-white bg-zinc-800 hover:bg-white hover:text-black font-bold cursor-pointer"
           >
-            Подтвердить (I speak London)
+            I speak London
           </button>
         </div>
       </RoflDialog>
